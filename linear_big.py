@@ -1,0 +1,16 @@
+import pandas as pd
+import sklearn.neighbors as knn
+from sklearn.preprocessing import LabelEncoder 
+
+mydata = pd.read_csv("salary_data.csv")
+
+
+le=LabelEncoder()
+mydata["education_qualification_encoded"]= le.fit_transform(mydata[["education_qualification"]])
+x= mydata[["education_qualification_encoded"]]
+y= mydata[["salary"]]
+
+model = knn.KNeighborsRegressor(n_neighbors=3)
+model.fit(x,y)
+
+print(model.predict([[2]]))
